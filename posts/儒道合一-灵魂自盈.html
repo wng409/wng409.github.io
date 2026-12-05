@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" class="">
+<head>
+  
+
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";var m=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;var d=t==="dark"||(t==="system"&&m&&m.matches);document.documentElement.classList.toggle("dark",!!d);document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="/js/theme.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>儒道合一，灵魂自盈</title>
+  <!-- 站点主题色（后台「站点设置」可改，默认 #e60012） -->
+  <style>:root { --brand-color: #d32d26 }</style>
+  <link rel="stylesheet" href="/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" sizes="any">
+  <!-- RSS 入口：静态站同源读取 dist/rss.xml，动态站跳到 GitCode 的静态站镜像仓库（国内可访问） -->
+  <link rel="alternate" type="application/rss+xml" title="TechBlog RSS" href="/rss.xml">
+</head>
+<body class="" data-static="true">
+  <!-- 顶部导航栏 -->
+  <header>
+  <div class="container header-container">
+    <!-- 修改点 1：将 div 换成 a 标签，加上 href="/" -->
+    <a href="/" class="logo">
+      <i class="fas fa-code"></i>
+      <span>TechBlog</span>
+    </a>
+
+    <!-- PC 横向导航 -->
+    <nav class="pc-nav">
+      <a href="/">首页</a>
+      <a href="/posts.html">博文</a>
+      <a href="/moments.html">动态</a>
+      
+      
+      <a href="/about.html">关于我</a>
+    </nav>
+
+    <div class="nav-right">
+      
+<div class="theme-switch" data-theme-switch>
+  <button class="theme-toggle" id="themeTogglePc" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <button class="search-toggle" id="searchToggle" type="button" aria-label="搜索">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- 全屏菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <!-- 修改点 2：将移动端的 div 也换成 a 标签 -->
+      <a href="/" class="logo">
+        <i class="fas fa-code"></i>
+        <span>TechBlog</span>
+      </a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="关闭">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <ul class="mobile-menu-list">
+      <li><a href="/">首页<span class="arrow">›</span></a></li>
+      <li><a href="/posts.html">博文<span class="arrow">›</span></a></li>
+      <li><a href="/moments.html">动态<span class="arrow">›</span></a></li>
+      
+      
+      <li><a href="/about.html">关于我<span class="arrow">›</span></a></li>
+    </ul>
+
+    <div class="mobile-menu-footer">
+      
+<div class="theme-switch theme-switch--circle" data-theme-switch>
+  <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    <span>主题</span>
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <a href="https://github.com/wng409" target="_blank" rel="noopener" class="circle-btn">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+      </a>
+      <a href="mailto:blog2026@sina.com" class="circle-btn">
+        <i class="fas fa-envelope"></i>
+        <span>邮件</span>
+      </a>
+      <a href="/rss.xml" class="circle-btn" target="_blank" rel="noopener" title="RSS">
+        <i class="fas fa-rss"></i>
+        <span>RSS</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 页面内容 -->
+  <main>
+    
+
+<section class="detail-header">
+  <div class="detail-container">
+    <h1 class="detail-title" style="view-transition-name: title-32;">儒道合一，灵魂自盈</h1>
+    <div class="detail-meta">
+      <span><i class="far fa-calendar" aria-hidden="true"></i>2026-12-05</span>
+      <span style="view-transition-name: author-32;"><i class="far fa-user" aria-hidden="true"></i>admin</span>
+      
+        <span class="detail-tags">
+          <i class="fas fa-tags" aria-hidden="true"></i>
+          
+            <a class="tag-pill" href="/posts.html?tag=%E9%9A%8F%E7%AC%94">#随笔</a>
+          
+        </span>
+      
+    </div>
+  </div>
+</section>
+
+<section class="detail-content">
+  <div class="detail-container">
+    <article class="detail-card">
+      <div class="article-body">
+        <h2>☯儒道合一，灵魂自盈</h2>
+<blockquote>
+<p>林语堂说：“道家及儒家是中国人灵魂的两面，中国的文人很幸福，往往得意的时候是儒家，失意的时候是道家。”</p>
+</blockquote>
+<p>这阐述了中国人的精神境界是儒道两者辩证统一的，而不是单一色调的。<strong>儒家提供的是入世的担当与道德勇气，道家提供的则是出世的超脱与精神自由</strong>。两者合一，不是合二为一，而是如天地阴阳，对立统一，相反相成。</p>
+<h3>儒家：入世的担当与热忱</h3>
+<p>正如《论语十二章》中对君子的完整逻辑链。成为君子，要先“食无求饱，居无求安。就有道而正焉”，不过于追求物质，而是做事勤勉，说话谨慎，好学。
+接着，是君子内在修养“克己复礼”，是君子方法论的基础，一切外在成就由内在自我约束与道德修养开始。克己复礼为什么标准？<strong>君子——文质彬彬，内在品质与外在规范统一，是君子</strong>。而君子于小人的区别是利与义的追求。</p>
+<p>而在大学之道中给出了一个系统化的方法：<strong>修身，齐家，治国平天下</strong>。个体道德修养是对于社会秩序的维护也是入世的方法论，而《人皆有不忍人之心》则是论证了恻隐之心，是人与生俱来的仁之端。儒家相信人可以通过修养成为更好的自己，也相信个体应当对世界有所担当。这份入世的担当与热忱，是中国人在得意时精神支柱，也是中华文化“有为”的精神根脉。</p>
+<h3>道家：退一步的智慧</h3>
+<p>道家则是退一步的智慧，老子四章中有与无的思考，有无相生，对立统一，启示我们不应仅追求有用之用。“知人者智，自知者明”提醒我们要认识自己，认识自己的优缺点；“知足者富，强行者有志”则定义了富有与有志：真正的富有不在占有数量之多，而在知足安乐；真正的坚强不在胜人有力，而在战胜自己。</p>
+<p>而庄子似乎更进了一步，《五石之瓠》中，惠子为大瓠“无用”而苦恼，庄子却笑其“拙于用大”。这强调了对自由精神的追求，是庄子对至人无己，神人无功，圣人无名的极度超然的追求，当世俗价值体系让人窒息时，它提供另一条路，追求精神价值，在逍遥游的境界中实现自由飞翔。</p>
+<h3>儒道交融：内圣外王的自由切换</h3>
+<p>然而，儒道两家不是简单对立的，而是相互统一彼此成就的。得意，儒家；失意，道家。让中国人能在“居庙堂之高”与“处江湖之远”间自由切换。</p>
+<p>更深一层，两者内核相似之处：<strong>对自身修养的追求</strong>，儒家的克己复礼，为仁由己，修身齐家治国平天下与道家自知者明，自胜强都一致认为：要先认识自己，自我内省，以及对精神自由的终极追求，儒家的闻道与道家的逍遥，都是对精神自由的追求。</p>
+<p>回到那句话，我们可以这样理解：<strong>儒家给了中国人安身的秩序与温度，道家给了人安心的逍遥与超越</strong>。正是这两种精神共同构成了中国人独有的精神结构——</p>
+<ul>
+<li>能于顺境中奋发有为，也能于逆境中从容自处；</li>
+<li>能于庙堂之高鞠躬尽瘁，也能于江湖之远浪寻诗和远方。</li>
+</ul>
+
+      </div>
+
+      
+
+      <div class="detail-footer">
+        <a href="/posts.html" class="detail-back">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> 返回列表
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- 评论区：独立 section，位于详情内容之后，正常文档流 -->
+<section class="comment-section" aria-label="评论区">
+  <div class="detail-container">
+    
+      <!-- 静态镜像站：只读展示历史评论，不加载任何写接口 -->
+      <div class="comment-static-tip" role="note">
+        当前为静态镜像站，仅展示历史评论。发布评论等功能请前往动态站。
+      </div>
+      <!-- 静态渲染容器：comments.js 读取下方 JSON 后复用同一套安全渲染函数 -->
+      <div id="static-comment-root" class="comment-root"></div>
+      <!-- 数据块不是可执行脚本，CSP 不拦截；转义 < 防止评论中的 </script> 提前截断 -->
+      <script type="application/json" id="static-comments-data">[]</script>
+    
+  </div>
+</section>
+
+
+
+
+<!-- 页脚哨兵：滚动到这里说明已到页脚，底部悬浮条隐藏（layout 的 footer 在其后） -->
+<div id="footer-sentinel" class="footer-sentinel" aria-hidden="true"></div>
+
+<!-- 评论提示统一走 toast.js（顶部居中）；defer 保证先定义 showToast 再执行 comments.js -->
+<script src="/js/toast.js" defer></script>
+
+<script src="/js/comments.js" defer></script>
+
+  </main>
+
+
+
+  <!-- 底部栏（独立 partial，便于后续整体替换） -->
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+
+      <!-- 列 1：品牌 -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <span>TechBlog</span>
+        </a>
+        <h2>记录我的技术与生活</h2>
+        <p>保持热爱，奔赴山海。<br>折腾永无止境。</p>
+      </div>
+
+      <!-- 列 2：快速链接 -->
+      <div class="footer-col">
+        <h4>快速链接</h4>
+        <ul class="footer-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/posts.html">博文</a></li>
+          
+            <li><a href="/moments.html">动态</a></li>
+          
+          <li><a href="/about.html">关于我</a></li>
+          
+          
+          
+        </ul>
+      </div>
+
+      <!-- 列 3：资源 -->
+      <div class="footer-col">
+        <h4>资源</h4>
+        <ul class="footer-nav">
+          <li><a href="https://github.com/wng409" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://gitee.com/wng409" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="https://gitcode.com/wng409" target="_blank" rel="noopener">GitCode</a></li>
+          
+          <li>
+            <a href="/rss.xml" target="_blank" rel="noopener">
+              <i class="fas fa-rss" style="margin-right: 8px;"></i>RSS 订阅
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 列 4：联系我 -->
+      <div class="footer-col">
+        <h4>联系我</h4>
+        <ul class="footer-nav">
+          <li class="footer-contact">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:blog2026@sina.com">blog2026@sina.com</a>
+          </li>
+          <li class="footer-contact">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>中国</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  <!-- ✅ 统计容器：去掉背景和边框，优雅融入 -->
+  <div id="cf-stats" class="footer-stats-wrapper">
+    <span class="stat-item" title="总浏览量">
+      <i class="far fa-eye"></i> <span id="stats-pv">0</span> 次浏览
+    </span>
+    <span class="stat-divider">·</span>
+    <span class="stat-item" title="今日访客">
+      <i class="fas fa-chart-line"></i> 今日 <span id="stats-uv">0</span> 人访问
+    </span>
+  </div>
+    <!-- 底部版权：四列下方居中 -->
+    <div class="footer-bottom">
+      <p>&copy; 2025-present TechBlog. All rights reserved.
+        
+          <span class="powered-by"> | Powered by <a href="https://github.com/wng409/myblog-core" target="_blank" rel="noopener">myblog-core</a></span>
+        
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+   <!-- 微信内置浏览器提示：移动端全屏遮罩 -->
+  <div id="wechat-mobile-mask" aria-hidden="true">
+    <svg class="wechat-mask-arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+         stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 80 Q 40 50 80 20" stroke-dasharray="4 4" />
+      <path d="M60 20 L80 20 L80 40" />
+    </svg>
+    <div class="wechat-mask-tip">
+      点击右上角<br>选择「在浏览器打开」
+    </div>
+    <div class="wechat-mask-hint">
+      <span class="wechat-mask-dots">···</span>
+      <span>在浏览器中打开</span>
+    </div>
+  </div>
+
+  <script src="/js/hm-ui.js"></script>
+  <script src="/js/main.js"></script>
+  <!-- 微信拦截：依赖 hm-ui 的 showHmModal，必须放在其后 -->
+  <script src="/js/wechat-guard.js"></script>
+  
+  <!-- ✅ 统计脚本：全站加载 -->
+  <script src="/js/site-stats.js" defer></script>
+
+</body>
+</html>
