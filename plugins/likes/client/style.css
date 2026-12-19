@@ -1,0 +1,25 @@
+.plugin-likes { display: inline-flex; vertical-align: middle; margin: 0 2px; }
+.plugin-likes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.plugin-likes-btn:hover { border-color: var(--brand-color, #e60012); color: var(--brand-color, #e60012); }
+.plugin-likes-btn.is-liked {
+  border-color: var(--brand-color, #e60012);
+  color: var(--brand-color, #e60012);
+  background: var(--accent-soft, color-mix(in srgb, var(--brand-color, #e60012) 8%, transparent));
+}
+.plugin-likes-btn.is-liked .plugin-likes-icon { color: var(--brand-color, #e60012); }
+.plugin-likes-count { font-variant-numeric: tabular-nums; min-width: 1em; text-align: center; }
+.plugin-likes.is-error .plugin-likes-count { opacity: 0.6; }

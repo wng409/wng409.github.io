@@ -1,0 +1,25 @@
+.plugin-rating {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.plugin-rating-stars { display: inline-flex; gap: 2px; font-size: 1.35rem; line-height: 1; color: var(--border-strong, #c8cbd1); }
+.plugin-rating-star {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font: inherit;
+  line-height: 1;
+  color: inherit;
+  cursor: default;
+}
+.plugin-rating-stars.is-interactive .plugin-rating-star { cursor: pointer; }
+.plugin-rating-stars.is-interactive .plugin-rating-star:hover { color: #f5a623; }
+.plugin-rating-star.is-on { color: #f5a623; }
+.plugin-rating-meta { font-size: 0.88rem; color: var(--text-faint, #8a8f99); }
+.plugin-rating-meta a { color: var(--brand-color, #e60012); margin-left: 4px; }
