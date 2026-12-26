@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <script src="/js/page-theme.js"></script>
+  <title>404 · 页面不存在</title>
+  <style>
+    :root { color-scheme: light; --p: #0a59f7; --d: #e84026; --bg: #f1f3f5; --fg: #182431; --sub: #66707a; --card: rgba(245,246,248,.85); --msg-bg: rgba(0,0,0,.04); --btn2: #f1f3f5; }
+    html[data-theme="dark"] { color-scheme: dark; --bg: #121212; --fg: #e8e8e8; --sub: rgba(255,255,255,.65); --card: rgba(30,30,30,.86); --msg-bg: rgba(255,255,255,.06); --btn2: rgba(255,255,255,.08); }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark; --bg: #121212; --fg: #e8e8e8; --sub: rgba(255,255,255,.65); --card: rgba(30,30,30,.86); --msg-bg: rgba(255,255,255,.06); --btn2: rgba(255,255,255,.08); } }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; background: var(--bg); color: var(--fg); }
+    .error-box { width: 100%; max-width: 340px; padding: 28px 24px 24px; border-radius: 24px; text-align: center; background: var(--card); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 16px 48px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.06); }
+    .error-code { font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: var(--d); margin-bottom: 8px; }
+    .error-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .error-subtitle { font-size: 13px; color: var(--sub); margin-bottom: 20px; }
+    .error-message { font-size: 14px; line-height: 1.6; color: var(--sub); background: var(--msg-bg); border-radius: 14px; padding: 14px 16px; margin-bottom: 24px; }
+    .error-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; border-radius: 999px; text-decoration: none; font-size: 16px; font-weight: 500; background: var(--p); color: #fff; transition: opacity .2s ease, transform .12s ease; }
+    .error-btn:active { transform: scale(.97); }
+    @media (max-width: 380px) { .error-box { border-radius: 20px; padding: 24px 20px 20px; } }
+    @media (prefers-reduced-motion: reduce) { .error-btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="error-box">
+    <div class="error-code">404</div>
+    <h1 class="error-title">页面不存在</h1>
+    <p class="error-subtitle">— TechBlog · 出错了 —</p>
+    <div class="error-message">你访问的页面找不到了</div>
+    <a href="/" class="error-btn">回到首页</a>
+  </div>
+</body>
+</html>

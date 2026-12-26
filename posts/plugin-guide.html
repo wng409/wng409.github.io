@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" class="">
+<head>
+  
+
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";var m=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;var d=t==="dark"||(t==="system"&&m&&m.matches);document.documentElement.classList.toggle("dark",!!d);document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="/js/popover-position.js" defer></script>
+<script src="/js/theme.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>插件使用指南：让文章会&#34;说话&#34;的 5 个小工具</title>
+  <!-- 站点主题色（后台「站点设置」可改，默认 #e60012） -->
+  <style>:root { --brand-color: #d32d26 }</style>
+  <link rel="stylesheet" href="/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  
+    <link rel="stylesheet" href="/plugins/callout/client/style.css">
+    <link rel="stylesheet" href="/plugins/bilibili/client/style.css">
+    <link rel="stylesheet" href="/plugins/vote/client/style.css">
+    <link rel="stylesheet" href="/plugins/rating/client/style.css">
+    <link rel="stylesheet" href="/plugins/likes/client/style.css">
+    
+  
+  <!-- 字体预加载：正文与标题都用 HarmonyOS_Sans，预加载可避免字体替换带来的重排 -->
+  <link rel="preload" href="/HarmonyOS_Sans_Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" sizes="any">
+  <!-- RSS 入口：静态站同源读取 dist/rss.xml，动态站跳到 GitCode 的静态站镜像仓库（国内可访问） -->
+  <link rel="alternate" type="application/rss+xml" title="TechBlog RSS" href="/rss.xml">
+</head>
+<body class="" data-static="true">
+<script>(function(){try{if(sessionStorage.getItem("heroSeen:"+location.pathname)==="1"){document.body.classList.remove("has-hero");document.documentElement.classList.add("hero-skip");}}catch(e){}})();</script>
+  <!-- 顶部导航栏 -->
+  <header>
+  <div class="container header-container">
+    <!-- 修改点 1：将 div 换成 a 标签，加上 href="/" -->
+    <a href="/" class="logo">
+      <i class="fas fa-code"></i>
+      <span>TechBlog</span>
+    </a>
+
+    <!-- PC 横向导航 -->
+    <nav class="pc-nav">
+      <a href="/">首页</a>
+      <a href="/posts.html">博文</a>
+      <a href="/moments.html">动态</a>
+      
+      
+      <a href="/about.html">关于我</a>
+    </nav>
+
+    <div class="nav-right">
+      
+<div class="theme-switch" data-theme-switch>
+  <button class="theme-toggle" id="themeTogglePc" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <button class="search-toggle" id="searchToggle" type="button" aria-label="搜索">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- 全屏菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <!-- 修改点 2：将移动端的 div 也换成 a 标签 -->
+      <a href="/" class="logo">
+        <i class="fas fa-code"></i>
+        <span>TechBlog</span>
+      </a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="关闭">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <ul class="mobile-menu-list">
+      <li><a href="/">首页<span class="arrow">›</span></a></li>
+      <li><a href="/posts.html">博文<span class="arrow">›</span></a></li>
+      <li><a href="/moments.html">动态<span class="arrow">›</span></a></li>
+      
+      
+      <li><a href="/about.html">关于我<span class="arrow">›</span></a></li>
+    </ul>
+
+    <div class="mobile-menu-footer">
+      
+<div class="theme-switch theme-switch--circle" data-theme-switch>
+  <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    <span>主题</span>
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <a href="https://github.com/wng409" target="_blank" rel="noopener" class="circle-btn">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+      </a>
+      <a href="mailto:blog2026@sina.com" class="circle-btn">
+        <i class="fas fa-envelope"></i>
+        <span>邮件</span>
+      </a>
+      <a href="/rss.xml" class="circle-btn" target="_blank" rel="noopener" title="RSS">
+        <i class="fas fa-rss"></i>
+        <span>RSS</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 页面内容 -->
+  <main>
+    
+
+<section class="detail-header">
+  <div class="detail-container">
+    <h1 class="detail-title">插件使用指南：让文章会&#34;说话&#34;的 5 个小工具</h1>
+    <div class="detail-meta">
+      <span><i class="far fa-calendar" aria-hidden="true"></i>2026-12-19</span>
+      <span><i class="far fa-user" aria-hidden="true"></i>wng409</span>
+      
+        <span class="detail-tags">
+          <i class="fas fa-tags" aria-hidden="true"></i>
+          
+            <a class="tag-pill" href="/posts.html?tag=%E5%85%B3%E4%BA%8Eblog">#关于blog</a>
+          
+        </span>
+      
+    </div>
+  </div>
+</section>
+
+<section class="detail-content">
+  <div class="detail-container">
+    <article class="detail-card">
+      <div class="article-body">
+        <blockquote>
+<p>本文面向想给文章加点料的普通作者。<strong>不需要懂代码，照着做就行。</strong><br>
+全站目前提供 5 个插件：提示框、B 站视频、投票、评分、点赞。</p>
+</blockquote>
+<hr>
+<h2>写在前面：怎么把插件放进文章里</h2>
+<p>所有插件都从<strong>同一个入口</strong>进入，一分钟学会：<br>
+<img src="/uploads/2026-12-19/1797656838862-9143af20-581a-4377-b42b-7585f8a0fdf4.png" alt="图片"></p>
+<ol>
+<li>打开「写文章」或「编辑文章」页面；</li>
+<li>在编辑框上方的工具栏里，找到 <strong>「插入插件」</strong> 下拉按钮；</li>
+<li>点开它，从列表里挑一个你想要的插件（提示框 / B站视频 / 投票 / 评分 / 点赞）；</li>
+<li>选完，编辑器<strong>自动把对应内容填到光标位置</strong>，你只要改里面的文字就行；</li>
+<li>写完点「保存」，刷新页面就能看到效果。</li>
+</ol>
+<blockquote>
+<p>💡 <strong>小白提示</strong>：不用背任何代码格式。按钮插入好的内容里，<code>[[</code> 和 <code>]]</code> 这样的符号是"控制标记"，不要删；中间那些英文（比如 <code>type="tip"</code>）是"参数"，一般也不需要动，只有个别插件需要填一个编号。</p>
+<h1>千万要注意 点击添加插件的时候确认你的光标放在你要插入的地方</h1>
+</blockquote>
+<hr>
+<h2>一、提示框：给重点内容加个"彩色便签"</h2>
+<p><strong>什么时候用</strong>：想强调一段话、提醒读者注意某个坑、或者放一句总结。</p>
+<p><strong>怎么用</strong>：插入后你会看到类似这样的内容：</p>
+<pre><code>[[callout type="tip" title="小提示"]]
+这里写你要强调的内容
+[[/callout]]
+</code></pre>
+<div class="plugin-slot plugin-callout plugin-callout--tip" data-plugin="callout" data-args="type=tip&amp;title=%E6%8F%90%E7%A4%BA"><div class="plugin-callout-title">提示</div><div class="plugin-callout-body"><p>你好呀</p>
+</div></div><p><strong>怎么改成你想要的样子</strong>：</p>
+<div class="article-table-wrap"><table>
+<thead>
+<tr>
+<th>想表达的意思</th>
+<th>把 <code>type="tip"</code> 改成</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随手一提</td>
+<td><code>type="tip"</code></td>
+<td>绿色提示框</td>
+</tr>
+<tr>
+<td>补充说明</td>
+<td><code>type="info"</code></td>
+<td>蓝色信息框</td>
+</tr>
+<tr>
+<td>注意 / 警告</td>
+<td><code>type="warn"</code></td>
+<td>黄色警告框</td>
+</tr>
+<tr>
+<td>严重警告</td>
+<td><code>type="danger"</code></td>
+<td>红色警告框</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>title="小提示"</code> 里的文字是<strong>框顶部的标题</strong>，可以改成你想要的话；不想有标题就把它删空。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>框里的内容可以正常写 Markdown，加粗、列表、代码块都行；</li>
+<li>框<strong>必须成对出现</strong>：开头一个 <code>[[callout ...]]</code>，结尾一个 <code>[[/callout]]</code>，中间夹着正文。少一个都不会生效；</li>
+<li>四个英文值只能填 <code>tip</code> / <code>info</code> / <code>warn</code> / <code>danger</code>，填错会自动变成绿色的 <code>tip</code>，不会报错。</li>
+</ul>
+<hr>
+<h2>二、B 站视频：把视频贴进文章里</h2>
+<p><strong>什么时候用</strong>：文章里要引用一个 B 站视频。</p>
+<p><strong>怎么用</strong>：插入后你会看到：</p>
+<pre><code>[[bilibili bvid=""]]
+</code></pre>
+<div class="plugin-slot plugin-bilibili" data-plugin="bilibili" data-src="https://player.bilibili.com/player.html?bvid=BV18z8v6tEr2&amp;page=1&amp;autoplay=0" data-title="Bilibili 视频" data-args="bvid=BV18z8v6tEr2"><a class="plugin-bilibili-fallback" href="https://www.bilibili.com/video/BV18z8v6tEr2" rel="noopener">在 B 站观看视频</a></div><p><strong>怎么用</strong>：把 <code>bvid=""</code> 引号中间填上视频编号。视频编号在 B 站视频页面的网址里，<code>BV</code> 开头的那串就是：</p>
+<pre><code>https://www.bilibili.com/video/BV1cjCczYEaE
+                              ^^^^^^^^^^^^ 这一串填进去
+</code></pre>
+<p>填好后：</p>
+<pre><code>[[bilibili bvid="BV1cjCczYEaE"]]
+</code></pre>
+<p><strong>多 P 视频</strong>：如果视频有多个分 P（合集），在后面加 <code>page</code> 参数，数字就是第几个 P（从 1 开始）：</p>
+<pre><code>[[bilibili bvid="BV1cjCczYEaE" page="2"]]
+</code></pre>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>编号必须以 <code>BV</code> 开头、后面跟 10 位字母数字。填错或不填，视频位置会显示成一段普通文字，不会报错；</li>
+<li>视频是<strong>外链嵌入</strong>的，观众看的时候需要能访问 B 站；</li>
+<li>只支持 B 站，腾讯/YouTube 等其他平台的链接请直接用普通链接贴上去。</li>
+</ul>
+<hr>
+<h2>三、投票：让读者帮你做个选择</h2>
+<p><strong>什么时候用</strong>：想让读者对某个话题表态、投票选方案。</p>
+<p><strong>怎么用</strong>：插入后你会看到：</p>
+<pre><code>[[vote key="v-xxxxxx" title="新投票"]]
+- 选项一
+- 选项二
+[[/vote]]
+</code></pre>
+<p><strong>怎么用</strong>：</p>
+<ul>
+<li><code>title="新投票"</code> 改成你的投票标题，比如 <code>title="你更偏好哪种写法？"</code>；</li>
+<li>每一行 <code>- </code> 开头就是一个选项，直接改文字，或者照着加更多行。</li>
+</ul>
+<p><strong>一个完整的例子</strong>：</p>
+<pre><code>[[vote key="v-wp8k2m" title="你更偏好哪种写法？"]]
+- 简洁直接的
+- 详细解释的
+- 配图说明的
+[[/vote]]
+</code></pre>
+<p><strong>注意</strong>（这几条比较重要）：</p>
+<ul>
+<li><strong>选项至少 2 个、最多 20 个</strong>，每个选项的文字最长 80 字；</li>
+<li><strong>选项不能重名</strong>。写了两条一模一样的选项，后面的会被自动忽略；</li>
+<li><strong>同一个文章里，<code>key</code> 不能重复</strong>。插入按钮会自动生成一个随机编号，一般不用管；但如果你<strong>复制粘贴</strong>了一个已有的投票块，两块的编号会一样，<strong>后出现的那块不会显示</strong>。遇到这种情况，给它改个新编号就行（比如 <code>v-wp8k3</code>）；</li>
+<li>⚠️ <strong>改了选项文字，之前投的票会作废</strong>。因为系统是靠选项文字来对应票数的。所以<strong>选项定稿之后尽量别再改</strong>，真要改的话，之前那个选项的票数会归零；</li>
+<li>观众需要<strong>登录</strong>才能投票，游客只能看到结果；</li>
+<li>观众<strong>可以改票</strong>——点了别的选项就切换过去了，不是只能投一次。</li>
+</ul>
+<div class="plugin-slot plugin-vote" data-plugin="vote" data-poll-key="v-mxtym9r70n3x" data-args="key=v-mxtym9r70n3x&amp;title=%E6%8A%95%E7%A5%A8%E5%A5%BD%E7%94%A8%E5%90%97" data-static="1" data-readonly="1"><div class="plugin-vote-title">投票好用吗</div><ul class="plugin-vote-options"><li class="plugin-vote-option" data-option-key="c5c9ba1747a15ad4c6cacdc9cd0bb94e94bd31b1cf3c8b73b93938bf8d219bb6"><span class="plugin-vote-label">好用</span><span class="plugin-vote-count" data-option-count="">2</span></li><li class="plugin-vote-option" data-option-key="f867f34178594f891eb70a4260f62b1d9289cfa60394f9fee1cbbe4a8b4bf436"><span class="plugin-vote-label">好</span><span class="plugin-vote-count" data-option-count="">0</span></li></ul><div class="plugin-vote-footer"><span class="plugin-vote-total" data-vote-total="">共 2 票</span><a class="plugin-vote-cta" href="https://www.wng409.indevs.in/posts/plugin-guide" rel="noopener">前往动态站参与投票</a></div></div><hr>
+<h2>四、评分：打个 1–5 星</h2>
+<p><strong>什么时候用</strong>：文章内容质量、教程难度、某个功能的满意度。</p>
+<p><strong>怎么用</strong>：插入后只有一行：</p>
+<pre><code>[[rating]]
+</code></pre>
+<p><strong>就这样，不需要填任何东西。</strong></p>
+<p>文章里会出现 5 颗星，读者点一下就能打分。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>满分 5 星，只能是 1–5 的整数，不能是 4.5 这种；</li>
+<li>观众需要<strong>登录</strong>才能评分；</li>
+<li>读者<strong>可以改分</strong>，重新点别的星就行；</li>
+<li>打分后显示的是<strong>平均分 + 参与人数</strong>。</li>
+</ul>
+<div class="plugin-slot plugin-rating" data-plugin="rating" data-post-id="35" data-args="" data-static="1" data-readonly="1" data-average="5.00" data-count="2"><div class="plugin-rating-stars" data-rating-stars="" aria-label="评分">★★★★★</div><div class="plugin-rating-meta" data-rating-meta="">平均 5.0 分 · 2 人评分</div></div><hr>
+<h2>五、点赞：一个轻轻的小心心</h2>
+<p><strong>什么时候用</strong>：文章末尾想给读者一个"顺手点一下"的机会。</p>
+<p><strong>怎么用</strong>：插入后：</p>
+<pre><code>[[likes]]
+</code></pre>
+<p><strong>就这样，一行搞定。</strong> 会显示成一个 ♥ 点赞按钮和当前点赞数。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li><strong>点赞不需要登录</strong>，谁都能点；</li>
+<li><strong>5 分钟内只能操作一次</strong>。刚点过赞想取消，或者刚取消想再点回来，得等 5 分钟。页面刷新也不会重置这个限制；</li>
+<li>点赞是<strong>按文章</strong>统计的，不是按人。同一个人在两篇文章下面各点一次，是两个独立的赞；</li>
+<li>换个浏览器/设备（或清了浏览器数据）会被当成新的人，赞数也就分开算。</li>
+</ul>
+<hr>
+<h2>速查表</h2>
+<div class="article-table-wrap"><table>
+<thead>
+<tr>
+<th>插件</th>
+<th>插入后要改的东西</th>
+<th>观众需要登录吗</th>
+<th>观众能反悔吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示框</td>
+<td><code>type</code>（颜色）、<code>title</code>（标题）</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B站视频</td>
+<td><code>bvid</code>（视频编号）</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>投票</td>
+<td><code>title</code>（标题）、<code>- </code> 开头的选项行</td>
+<td><strong>是</strong></td>
+<td><strong>能改票</strong></td>
+</tr>
+<tr>
+<td>评分</td>
+<td>不用改</td>
+<td><strong>是</strong></td>
+<td><strong>能改分</strong></td>
+</tr>
+<tr>
+<td>点赞</td>
+<td>不用改</td>
+<td>否</td>
+<td>5 分钟内不能</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>常见问题</h2>
+<p><strong>Q：插件没显示出来怎么办？</strong><br>
+先确认三件事：① 开头的 <code>[[xxx]]</code> 和结尾的 <code>[[/xxx]]</code> 都在；② 保存后刷新了页面；③ 短代码是不是被写在了代码块里（<code>```</code> 围起来的地方不会生效）。</p>
+<p><strong>Q：投票显示成普通文字？</strong><br>
+多半是选项少于 2 个、超过 20 个、或者有重名选项。</p>
+<p><strong>Q：B 站视频显示成普通文字？</strong><br>
+检查 <code>bvid</code> 是否填了完整的 <code>BV</code> 开头编号。</p>
+<p><strong>Q：文章发出去以后，还能改投票的选项吗？</strong><br>
+可以改，但<strong>改了之后原来那个选项的票数会清零</strong>。建议投票发出去之后就别动了。</p>
+<p><strong>Q：投票、评分在手机上看得了？</strong><br>
+可以，投票和评分都能正常显示和操作。</p>
+<hr>
+<h2>最后两句</h2>
+<p>这些插件的价值在于<strong>让读者参与进来</strong>，而不是装饰。用之前问自己一句：这篇文章真的需要一个投票吗？</p>
+<p>需要，就用；不需要，别硬塞。</p>
+<p>祝写作愉快。</p>
+<hr>
+<p><strong>点个<span class="plugin-slot plugin-likes" data-plugin="likes" data-page="/posts/plugin-guide" data-args=""><button type="button" class="plugin-likes-btn" data-likes-btn="" aria-pressed="false"><span class="plugin-likes-icon" aria-hidden="true">♥</span><span class="plugin-likes-text">点赞</span><span class="plugin-likes-count" data-likes-count="">0</span></button></span>吧</strong></p>
+
+      </div>
+
+      <div class="post-extras">
+        <!-- 文章分享：公开文章始终渲染，不受 license 是否为空影响 -->
+        <section class="share-card" aria-labelledby="shareCardTitle">
+          <div class="share-card__left">
+            <span class="share-card__icon" aria-hidden="true"><i class="fas fa-share-nodes"></i></span>
+            <div>
+              <h3 class="share-card__title" id="shareCardTitle">文章分享</h3>
+              <p class="share-card__desc">如果这篇文章对你有帮助，欢迎分享给更多人！</p>
+            </div>
+          </div>
+          <button type="button" class="share-btn" id="openShare" aria-haspopup="dialog" aria-controls="posterOverlay">
+            <i class="fas fa-share-nodes" aria-hidden="true"></i>
+            <span>分享</span>
+          </button>
+        </section>
+
+        
+      </div>
+
+      <div class="detail-footer">
+        <a href="/posts.html" class="detail-back">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> 返回列表
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- 评论区：独立 section，位于详情内容之后，正常文档流 -->
+<section class="comment-section" aria-label="评论区">
+  <div class="detail-container">
+    
+      <!-- 静态镜像站：只读展示历史评论，不加载任何写接口 -->
+      <div class="comment-static-tip" role="note">
+        当前为静态镜像站，仅展示历史评论。发布评论等功能请前往动态站。
+      </div>
+      <!-- 静态渲染容器：comments.js 读取下方 JSON 后复用同一套安全渲染函数 -->
+      <div id="static-comment-root" class="comment-root"></div>
+      <!-- 数据块不是可执行脚本，CSP 不拦截；转义 < 防止评论中的 </script> 提前截断 -->
+      <script type="application/json" id="static-comments-data">[{"id":39,"parentId":null,"userId":2,"username":"edit","role":"editor","content":"666","createdAt":"2026-12-19 09:38:47","children":[]},{"id":38,"parentId":null,"userId":1,"username":"admin","role":"admin","content":"ᗜ 𖥦 ᗜ","createdAt":"2026-12-19 05:44:45","children":[]}]</script>
+    
+  </div>
+</section>
+
+
+
+
+<!-- 页脚哨兵：滚动到这里说明已到页脚，底部悬浮条隐藏（layout 的 footer 在其后） -->
+<div id="footer-sentinel" class="footer-sentinel" aria-hidden="true"></div>
+
+<!-- 分享海报弹窗（默认隐藏） -->
+<div class="poster-overlay" id="posterOverlay" role="dialog" aria-modal="true" aria-labelledby="posterTitle" aria-hidden="true">
+  <div class="poster-modal" role="document">
+    <div class="poster-modal__head">
+      <span class="poster-modal__title" id="posterTitle">分享海报</span>
+      <button type="button" class="modal-close" id="posterClose" aria-label="关闭">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="poster-preview" id="posterPreview"></div>
+    <div class="poster-actions">
+      <button type="button" class="poster-btn poster-btn--copy" id="btnCopy">
+        <i class="fas fa-link" id="copyIcon" aria-hidden="true"></i>
+        <span id="copyLabel">复制链接</span>
+      </button>
+      <button type="button" class="poster-btn poster-btn--save" id="btnSave" disabled>
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span>保存海报</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 评论提示统一走 toast.js（顶部居中）；defer 保证先定义 showToast 再执行 comments.js -->
+<script src="/js/toast.js" defer></script>
+
+<script src="/js/comments.js" defer></script>
+
+
+<script type="application/json" id="post-share-data">{"title":"插件使用指南：让文章会\"说话\"的 5 个小工具","author":"wng409","pubDate":"2026-12-19","description":"插件使用指南：让文章会\"说话\"的 5 个小工具 本文面向想给文章加点料的普通作者。 不需要懂代码，照着做就行。 全站目前提供 5 个插件：提示框、B 站视频、投票、评分、点赞。 写在前面：怎么把插件放进文章里 所有插件都从 同一个入口 进入，一分钟学会： 1. 打开「写文章」或「编辑文章」页面； 2. 在编辑框上方的工…","siteTitle":"TechBlog","urlPath":"/posts/plugin-guide.html"}</script>
+<script src="/vendor/qrcode-generator.js" defer></script>
+<script src="/js/post-share.js" defer></script>
+
+  </main>
+
+
+
+  <!-- 底部栏（独立 partial，便于后续整体替换） -->
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+
+      <!-- 列 1：品牌 -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <span>TechBlog</span>
+        </a>
+        <h2>记录我的技术与生活</h2>
+        <p>保持热爱，奔赴山海。<br>折腾永无止境。</p>
+      </div>
+
+      <!-- 列 2：快速链接 -->
+      <div class="footer-col">
+        <h4>快速链接</h4>
+        <ul class="footer-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/posts.html">博文</a></li>
+          
+            <li><a href="/moments.html">动态</a></li>
+          
+          
+          <li><a href="/about.html">关于我</a></li>
+        </ul>
+      </div>
+
+      <!-- 列 3：资源 -->
+      <div class="footer-col">
+        <h4>资源</h4>
+        <ul class="footer-nav">
+          <li><a href="https://github.com/wng409" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://gitee.com/wng409" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="https://gitcode.com/wng409" target="_blank" rel="noopener">GitCode</a></li>
+          <li>
+            <a href="/rss.xml" target="_blank" rel="noopener">
+              <i class="fas fa-rss" style="margin-right: 8px;"></i>RSS 订阅
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 列 4：站点 -->
+      <div class="footer-col">
+        <h4>站点</h4>
+        <ul class="footer-nav">
+          <li><a href="/guide-static.html">使用指南</a></li>
+          <li><a href="/privacy-static.html">隐私政策</a></li>
+          
+          
+          
+        </ul>
+      </div>
+
+      <!-- 列 5：联系我 -->
+      <div class="footer-col">
+        <h4>联系我</h4>
+        <ul class="footer-nav">
+          <li class="footer-contact">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:blog2026@sina.com">blog2026@sina.com</a>
+          </li>
+          <li class="footer-contact">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>中国</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  <!-- ✅ 统计容器：去掉背景和边框，优雅融入 -->
+  <div id="cf-stats" class="footer-stats-wrapper">
+    <span class="stat-item" title="总浏览量">
+      <i class="far fa-eye"></i> <span id="stats-pv">0</span> 次浏览
+    </span>
+    <span class="stat-divider">·</span>
+    <span class="stat-item" title="今日访客">
+      <i class="fas fa-chart-line"></i> 今日 <span id="stats-uv">0</span> 人访问
+    </span>
+  </div>
+    <!-- 底部版权：五列下方居中 -->
+    <div class="footer-bottom">
+      <p>&copy; 2025-present TechBlog. All rights reserved.
+        
+          <span class="powered-by"> | Powered by <a href="https://github.com/wng409/myblog-core" target="_blank" rel="noopener">myblog-core</a></span>
+        
+      </p>
+      <!-- 当前占位：2027 年度萌备尚未开放注册 -->
+      <p class="footer-beian">
+        <a href="/beian.html" target="_blank" rel="noopener noreferrer" data-hm-allow>萌ICP备2027????号</a>
+      </p>
+      
+    </div>
+
+  </div>
+</footer>
+
+
+   <!-- 微信内置浏览器提示：移动端全屏遮罩 -->
+  <div id="wechat-mobile-mask" aria-hidden="true">
+    <svg class="wechat-mask-arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+         stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 80 Q 40 50 80 20" stroke-dasharray="4 4" />
+      <path d="M60 20 L80 20 L80 40" />
+    </svg>
+    <div class="wechat-mask-tip">
+      点击右上角<br>选择「在浏览器打开」
+    </div>
+    <div class="wechat-mask-hint">
+      <span class="wechat-mask-dots">···</span>
+      <span>在浏览器中打开</span>
+    </div>
+  </div>
+
+  <!-- 插件运行时与插件脚本：同源 defer；配置走不可执行 JSON 数据块（CSP 安全） -->
+  
+  <script type="application/json" id="plugins-config">{"isStatic":true,"isLoggedIn":false,"pageType":"post-detail","postId":35,"slug":"plugin-guide","isPrivate":false,"plugins":{"callout":{"name":"提示框","version":"1.0.0","entry":"/plugins/callout/client/index.js","style":"/plugins/callout/client/style.css","api":""},"bilibili":{"name":"B站视频","version":"1.0.0","entry":"/plugins/bilibili/client/index.js","style":"/plugins/bilibili/client/style.css","api":""},"likes":{"name":"点赞","version":"1.0.0","entry":"/plugins/likes/client/index.js","style":"/plugins/likes/client/style.css","api":"https://api.wng409.indevs.in/v1/likes"}}}</script>
+  <script src="/js/plugins-runtime.js" defer></script>
+  <script src="/plugins/callout/client/index.js" defer></script>
+  <script src="/plugins/bilibili/client/index.js" defer></script>
+  <script src="/plugins/likes/client/index.js" defer></script>
+  
+  
+
+  <script src="/js/hm-ui.js"></script>
+  <script src="/js/main.js"></script>
+  <!-- 微信拦截：依赖 hm-ui 的 showHmModal，必须放在其后 -->
+  <script src="/js/wechat-guard.js"></script>
+  
+  <!-- ✅ 统计脚本：全站加载 -->
+  <script src="/js/site-stats.js" defer></script>
+
+</body>
+</html>

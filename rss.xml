@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TechBlog</title>
+    <link>https://wng409.github.io/</link>
+    <description>记录我的技术与生活：技术笔记、折腾记录与日常。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 26 Dec 2026 07:51:24 GMT</lastBuildDate>
+    <atom:link href="https://wng409.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>插件使用指南：让文章会&quot;说话&quot;的 5 个小工具</title>
+      <link>https://wng409.github.io/posts/plugin-guide.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/plugin-guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 05:15:43 GMT</pubDate>
+      <description>插件使用指南：让文章会&quot;说话&quot;的 5 个小工具 本文面向想给文章加点料的普通作者。 不需要懂代码，照着做就行。 全站目前提供 5 个插件：提示框、B 站视频、投票、评分、点赞。 写在前面：怎么把插件放进文章里 所有插件都从 同一个入口 进入，一分钟学会： 1. 打开「写文章」或「编辑文章」页面； 2. 在编辑框上方的工具栏里，找到 「插入插件」 下拉按钮； 3. 点开它，从列表里挑一个你想要的插件…</description>
+    </item>
+    <item>
+      <title>儒道合一 灵魂自盈</title>
+      <link>https://wng409.github.io/posts/ru-dao.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/ru-dao.html</guid>
+      <pubDate>Sat, 05 Dec 2026 04:46:08 GMT</pubDate>
+      <description>☯儒道合一，灵魂自盈 林语堂说：“道家及儒家是中国人灵魂的两面，中国的文人很幸福，往往得意的时候是儒家，失意的时候是道家。” 这阐述了中国人的精神境界是儒道两者辩证统一的，而不是单一色调的。 儒家提供的是入世的担当与道德勇气，道家提供的则是出世的超脱与精神自由 。两者合一，不是合二为一，而是如天地阴阳，对立统一，相反相成。 儒家：入世的担当与热忱 正如《论语十二章》中对君子的完整逻辑链。成为君子，…</description>
+    </item>
+    <item>
+      <title>人生是否需要锚点</title>
+      <link>https://wng409.github.io/posts/maodian.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/maodian.html</guid>
+      <pubDate>Sat, 05 Dec 2026 04:45:31 GMT</pubDate>
+      <description>人生是否需要锚点 在当今信息时代，信息的产生与传播速度是前所未有的。在这个瞬息万变的时代，我们如果不找寻一个 锚点 ，而是随波逐流，我们将如一叶孤舟迷失于海量信息中。 相反，拥有一个锚点，就如在茫茫大海上拥有一座灯塔，那是一个路标，可以指引方向。 但 锚点并非是一个固定的一成不变的，而是应适应时代而不断动态调整的，与时俱进的 。并且，锚点不是终点，而是一个通往终点、前往终极目标的路标牌。 其作用在…</description>
+    </item>
+    <item>
+      <title>评价这次更新</title>
+      <link>https://wng409.github.io/posts/about-update-v6.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/about-update-v6.html</guid>
+      <pubDate>Sun, 29 Nov 2026 02:21:41 GMT</pubDate>
+      <description>评价这次的两个重大更新 作者:putaojun6 1、网页版 ：服主使网页版可以登录账号，发布文章，是得各位编辑们不用再去等待打开隧道就可以使用满血版网站，这是一个时间角度的优化 2、评论 ：这是内容上的一个更新，编辑发布文章后可以及时收到小伙伴的回应，或者一起闲聊，为网站增添了社交属性，刚刚对比了下本网站和知名网站的评论区，我觉得本网站已经基本成型了，那些表情图片确实多余 总结：这是一次跨代更新…</description>
+    </item>
+    <item>
+      <title>展示我的贪吃蛇</title>
+      <link>https://wng409.github.io/posts/github-snake.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/github-snake.html</guid>
+      <pubDate>Sun, 15 Nov 2026 05:17:17 GMT</pubDate>
+      <description>在 GitHub 主页养一条赛博贪吃蛇：这是我的最终成果 缘起：一眼心动的赛博宠物 最近在逛一些极客大佬的主页时，无意间发现他们的 GitHub 贡献图不是静态的绿格子，而是一条像素风的贪吃蛇，在欢快地“吃”着那些代表代码提交的方块。 这个动画简直长在了我的审美点上。既然别人能有，那我也得给自己安排一条！于是，说干就干。 原理：它是怎么活起来的？ 其实这并不复杂，不需要你自己去写复杂的动画代码。它…</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,66 @@
+name: Deploy to Cloudflare Worker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: cf-deploy
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare output
+        run: |
+          set -e
+          rm -rf out
+          mkdir -p out
+          rsync -a --exclude='.git' --exclude='.github' ./ out/
+          test -f out/index.html
+          sed -i 's|https://wng409.github.io|https://blog.wng409.indevs.in|g' out/rss.xml
+          cat > out/worker.js <<'EOF'
+          export default {
+            async fetch(request, env) {
+              return env.ASSETS.fetch(request);
+            }
+          };
+          EOF
+          cat > out/wrangler.jsonc <<'EOF'
+          {
+            "name": "wng409-blog",
+            "compatibility_date": "2026-12-15",
+            "main": "worker.js",
+            "assets": {
+              "directory": ".",
+              "binding": "ASSETS"
+            }
+          }
+          EOF
+          cat > out/.assetsignore <<'EOF'
+          .github
+          .git
+          .gitignore
+          .assetsignore
+          wrangler.jsonc
+          worker.js
+          README.md
+          node_modules
+          EOF
+
+      - name: Deploy to Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          workingDirectory: out
+          command: deploy
