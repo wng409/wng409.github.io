@@ -1,0 +1,200 @@
+/* ============================================================
+   TechBlog 设计令牌（从 style.css 平移而来，保持唯一真源）
+   ------------------------------------------------------------
+   加载顺序：必须在 style.css 之前（后台页在 admin.css 之前）。
+   :root 定义浅色 token，.dark 定义深色覆盖；品牌交互色由模板
+   注入的 --brand-color 动态驱动，不在此写死。
+   ============================================================ */
+:root {
+  /* ============================================================
+     唯一真源 Token 层（HarmonyOS 风格）
+     颜色 / 圆角 / 间距 / 阴影 / 动效只在这里定义，旧变量统一 alias 到此处。
+     品牌交互色仍由模板注入的 --brand-color 动态驱动，不写死色值。
+     ============================================================ */
+  --ink-90: rgba(0, 0, 0, .9);
+  --ink-60: rgba(0, 0, 0, .6);
+  --ink-30: rgba(0, 0, 0, .3);
+  --line-10: rgba(0, 0, 0, .1);
+  --line-strong: rgba(0, 0, 0, .16);
+
+  --page: #F1F3F5;
+  --divider: #F2F2F2;
+  --surface: #ffffff;
+  --surface-alt: #f5f7fa;
+  --surface-muted: #eef0f4;
+  --surface-glass: rgba(245, 246, 248, .85);
+
+  --brand: var(--brand-color, #e60012);
+  --primary: var(--brand);
+  --brand-hover: color-mix(in srgb, var(--primary) 86%, #000);
+  --brand-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+
+  --danger: #e84026;
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, transparent);
+  --danger-text: #c0392b;
+  --warning: #ed6f21;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --warning-text: #b85c1a;
+  --success: #3f9d4a;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --success-text: #2f7d38;
+  --info: #0a59f7;
+  --info-soft: color-mix(in srgb, var(--info) 10%, transparent);
+  --info-text: #0a4bd0;
+
+  --r-card: 28px;
+  --r-card-sm: 12px;
+  --r-icon: 24px;
+  --r-modal: 24px;
+  --r-input: 12px;
+  --r-thumb: 12px;
+  --r-btn: 20px;
+  --r-code: 4px;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-64: 64px;
+
+  --shadow-card: 0 0 0 1px var(--line-10);
+  --shadow-float: 0 16px 48px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .06);
+  --shadow-btn: 0 2px 0 rgba(0, 0, 0, .015);
+
+  --ease: cubic-bezier(.645, .045, .355, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.4, 0, 1, 1);
+
+  /* 字体栈保持项目已有的 HarmonyOS_Sans 6 字重 */
+  --font-sans: 'HarmonyOS_Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+
+  /* ---- 旧变量兼容 alias（不删除语义名，只改指向） ---- */
+  --hw-red: var(--primary);
+  --hw-red-dark: var(--brand-hover);
+  --hw-white: #ffffff;
+  --hw-light-gray: var(--surface-alt);
+  --hw-dark-gray: var(--ink-90);
+  --hw-medium-gray: var(--ink-60);
+  --hw-border: var(--line-10);
+
+  --bg: var(--page);
+  --text: var(--ink-90);
+  --text-strong: var(--ink-90);
+  --text-main: var(--ink-90);
+  --text-secondary: var(--ink-60);
+  --text-muted: var(--ink-60);
+  --text-faint: var(--ink-30);
+
+  --card-bg: var(--surface);
+  --surface-gray: var(--surface-muted);
+  --border: var(--line-10);
+  --border-strong: var(--line-strong);
+  --shadow: var(--shadow-card);
+  --header-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+  --menu-shadow: var(--shadow-float);
+
+  /* 页脚：与 main 分支一致的极简浅色变量 */
+  --footer-bg: #f7f8fa;
+  --footer-text: #333333;
+  --footer-muted: #888888;
+  --footer-border: #ebedf0;
+  --accent-soft: var(--brand-soft);
+
+  --hm-bg-card: var(--surface);
+  --hm-text-primary: var(--ink-90);
+  --hm-text-secondary: var(--ink-60);
+  --hm-danger: var(--danger);
+  --hm-danger-bg: var(--danger-soft);
+  --hm-danger-text: var(--danger-text);
+  --hm-warning: var(--warning);
+  --hm-warning-bg: var(--warning-soft);
+  --hm-warning-text: var(--warning-text);
+  --hm-success: var(--success);
+  --hm-success-bg: var(--success-soft);
+  --hm-success-text: var(--success-text);
+  --hm-primary: var(--primary);
+  --hm-primary-bg: var(--brand-soft);
+  --hm-primary-text: var(--primary);
+
+  /* 布局 / 阴影 / 曲率 / 分享卡片补充令牌（原 style.css 内联 :root 平移） */
+  --nav-h: 76px;          /* 与 header 实际高度保持一致 */
+  --shadow-feed-card: 0 2px 12px rgba(0, 0, 0, .03);
+  --corner-card-h: 28px;
+  --corner-card-v: 20px;
+  --corner-input-h: 16px;
+  --corner-input-v: 12px;
+  --corner-tag-h: 14px;
+  --corner-tag-v: 10px;
+  --corner-sm-h: 12px;
+  --corner-sm-v: 10px;
+  --hm-blue: #0a59f7;
+  --hm-blue-soft: color-mix(in srgb, var(--hm-blue) 8%, transparent);
+  --hm-blue-soft-strong: color-mix(in srgb, var(--hm-blue) 14%, transparent);
+  --hm-link: var(--hm-blue);
+  --share-card-fill: rgba(241, 243, 245, .5);
+  --share-card-fill-hover: rgba(241, 243, 245, .9);
+  --share-icon-grad: linear-gradient(135deg, #e8ecf2, #d5dbe4);
+  --hm-bg-base: #f1f3f5;
+  --hm-modal-bg: rgba(245, 246, 248, .85);
+  --hm-modal-shadow: 0 16px 48px rgba(0, 0, 0, .18), 0 2px 8px rgba(0, 0, 0, .06);
+  --hm-backdrop: rgba(0, 0, 0, .4);
+
+  color-scheme: light;
+}
+
+.dark {
+  --ink-90: rgba(255, 255, 255, .9);
+  --ink-60: rgba(255, 255, 255, .6);
+  --ink-30: rgba(255, 255, 255, .3);
+  --line-10: rgba(255, 255, 255, .1);
+  --line-strong: rgba(255, 255, 255, .22);
+
+  --page: #121212;
+  --surface: #1e1e1e;
+  --footer-bg: #161616;
+  --footer-text: #e8e8e8;
+  --footer-muted: #9a9a9a;
+  --footer-border: #2a2a2a;
+  --divider: rgba(255, 255, 255, .08);
+  --surface-alt: #262626;
+  --surface-muted: #2d2d2d;
+  --surface-glass: rgba(28, 30, 34, .86);
+
+  --brand-soft: color-mix(in srgb, var(--primary) 20%, transparent);
+  --danger-soft: rgba(232, 64, 38, .18);
+  --danger-text: #ff8578;
+  --warning-soft: rgba(237, 111, 33, .18);
+  --warning-text: #ffb070;
+  --success-soft: rgba(63, 157, 74, .2);
+  --success-text: #88d98c;
+  --info: #4f8dff;
+  --info-soft: rgba(79, 141, 255, .18);
+  --info-text: #9ec0ff;
+
+  --shadow-card: 0 0 0 1px var(--line-10);
+  --shadow-float: 0 16px 48px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .3);
+  --shadow-btn: 0 2px 0 rgba(0, 0, 0, .2);
+  --header-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  --shadow-feed-card: 0 2px 12px rgba(0, 0, 0, .2);
+  --hm-link: color-mix(in srgb, var(--hm-blue) 66%, #fff);
+  --share-card-fill: rgba(255, 255, 255, .06);
+  --share-card-fill-hover: rgba(255, 255, 255, .09);
+  --share-icon-grad: linear-gradient(135deg, #2a3038, #1f242b);
+  --hm-bg-base: #2d2d2d;
+  --hm-modal-bg: rgba(30, 32, 36, .88);
+  --hm-modal-shadow: 0 16px 48px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
+/* 移动端圆角令牌收紧（与 style.css 媒体查询同断点，先于页面样式生效） */
+@media (max-width: 768px) {
+  :root {
+    --corner-card-h: 20px;
+    --corner-card-v: 14px;
+  }
+}

@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" class="">
+<head>
+  
+
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"&&t!=="system")t="system";var m=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;var d=t==="dark"||(t==="system"&&m&&m.matches);document.documentElement.classList.toggle("dark",!!d);document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="/js/popover-position.js?v=cfef30c" defer></script>
+<script src="/js/theme.js?v=cfef30c" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DWaw7tgyUAEY7i04xnzMvS34dxle5TZNqw5YFoLxMJY=' 'sha256-I14NBvpM7ZIXztEoT2/hJ4nVK40zHxVCZ9Yr4TGUcWk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https: data:; connect-src 'self' https://db.wng409.indevs.in https://api.wng409.indevs.in; object-src 'none'; frame-src 'self' https://player.bilibili.com https://www.bilibili.com; base-uri 'self'; form-action 'self';">
+  
+  <title>myblog-core 许可协议变更：从 MIT 迁移到 MITNC-1.1（No Capture）</title>
+  <!-- 站点主题色（后台「站点设置」可改，默认 #e60012） -->
+  <style>:root { --brand-color: #d32d26 }</style>
+
+  <link rel="stylesheet" href="/css/all.min.css?v=cfef30c">
+  <link rel="stylesheet" href="/css/tokens.css?v=cfef30c">
+  <link rel="stylesheet" href="/css/style.css?v=cfef30c">
+  
+    <link rel="stylesheet" href="/plugins/callout/client/style.css">
+    <link rel="stylesheet" href="/plugins/bilibili/client/style.css">
+    <link rel="stylesheet" href="/plugins/vote/client/style.css">
+    <link rel="stylesheet" href="/plugins/rating/client/style.css">
+    <link rel="stylesheet" href="/plugins/likes/client/style.css">
+    
+  
+  <!-- 字体预加载：正文与标题都用 HarmonyOS_Sans，预加载可避免字体替换带来的重排 -->
+  <link rel="preload" href="/HarmonyOS_Sans_Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg" sizes="any">
+  <!-- RSS 入口：静态站同源读取 dist/rss.xml，动态站跳到 GitCode 的静态站镜像仓库（国内可访问） -->
+  <link rel="alternate" type="application/rss+xml" title="TechBlog RSS" href="/rss.xml">
+</head>
+<body class="" data-static="true">
+<script>(function(){try{if(sessionStorage.getItem("heroSeen:"+location.pathname)==="1"){document.body.classList.remove("has-hero");document.documentElement.classList.add("hero-skip");}}catch(e){}})();</script>
+  <!-- 顶部导航栏 -->
+  <header>
+  <div class="container header-container">
+    <!-- 修改点 1：将 div 换成 a 标签，加上 href="/" -->
+    <a href="/" class="logo">
+      <i class="fas fa-code"></i>
+      <span>TechBlog</span>
+    </a>
+
+    <!-- PC 横向导航 -->
+    <nav class="pc-nav">
+      <a href="/">首页</a>
+      <a href="/posts.html">博文</a>
+      <a href="/moments.html">动态</a>
+      
+      
+      <a href="/about.html">关于我</a>
+    </nav>
+
+    <div class="nav-right">
+      
+<div class="theme-switch" data-theme-switch>
+  <button class="theme-toggle" id="themeTogglePc" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <button class="search-toggle" id="searchToggle" type="button" aria-label="搜索">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- 全屏菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <!-- 修改点 2：将移动端的 div 也换成 a 标签 -->
+      <a href="/" class="logo">
+        <i class="fas fa-code"></i>
+        <span>TechBlog</span>
+      </a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="关闭">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <ul class="mobile-menu-list">
+      <li><a href="/">首页<span class="arrow">›</span></a></li>
+      <li><a href="/posts.html">博文<span class="arrow">›</span></a></li>
+      <li><a href="/moments.html">动态<span class="arrow">›</span></a></li>
+      
+      
+      <li><a href="/about.html">关于我<span class="arrow">›</span></a></li>
+    </ul>
+
+    <div class="mobile-menu-footer">
+      
+<div class="theme-switch theme-switch--circle" data-theme-switch>
+  <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="切换主题" aria-haspopup="true" aria-expanded="false">
+    <i class="theme-toggle-icon fas fa-circle-half-stroke" aria-hidden="true"></i>
+    <span>主题</span>
+    
+  </button>
+  <div class="theme-menu" role="menu" aria-label="主题模式">
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="system"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span>跟随系统</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>浅色</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>深色</span></button>
+  </div>
+</div>
+      <a href="https://github.com/wng409" target="_blank" rel="noopener" class="circle-btn">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+      </a>
+      <a href="mailto:blog2026@sina.com" class="circle-btn">
+        <i class="fas fa-envelope"></i>
+        <span>邮件</span>
+      </a>
+      <a href="/rss.xml" class="circle-btn" target="_blank" rel="noopener" title="RSS">
+        <i class="fas fa-rss"></i>
+        <span>RSS</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 页面内容 -->
+  <main>
+    
+
+<section class="detail-header">
+  <div class="detail-container">
+    <h1 class="detail-title">myblog-core 许可协议变更：从 MIT 迁移到 MITNC-1.1（No Capture）</h1>
+    <div class="detail-meta">
+      <span><i class="far fa-calendar" aria-hidden="true"></i>2026-12-26</span>
+      <span><i class="far fa-user" aria-hidden="true"></i>wng409</span>
+      
+        <span class="detail-tags">
+          <i class="fas fa-tags" aria-hidden="true"></i>
+          
+            <a class="tag-pill" href="/posts.html?tag=%E5%85%B3%E4%BA%8Eblog">#关于blog</a>
+          
+        </span>
+      
+    </div>
+  </div>
+</section>
+
+<section class="detail-content">
+  <div class="detail-container">
+    <article class="detail-card">
+      <div class="article-body">
+        <p>本博客由 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 强力驱动（Powered by <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a>）。<code>myblog-core</code> 项目已正式将其许可证从 MIT 切换为 <strong>MITNC-1.1（MIT + No Capture License）</strong>。需要说明的是，MITNC-1.1 并非 OSI 批准的开源许可证，而是 source-available 许可证；本文在后文中统一称其为“许可证”，以免与严格意义上的“开源许可证”混淆。</p>
+<p><img src="/uploads/2026-12-26/1798289871483-3f6e3dd0-9bb0-4a4c-83e0-3f3dcdf0ed14.jpg" alt="图片"></p>
+<div class="plugin-slot plugin-callout plugin-callout--tip" data-plugin="callout" data-args="type=tip&amp;title=%E5%85%B3%E7%B3%BB%E8%AF%B4%E6%98%8E"><div class="plugin-callout-title">关系说明</div><div class="plugin-callout-body"><p>TechBlog 是本博客名称，也是完整站点本体；myblog-core 是从 TechBlog 抽离出的核心组件，由本站站长开发并维护，当前作为本博客核心引擎使用。MITNC 由 The Shop 维护，本站仅通过 myblog-core 采用该许可证，与 MITNC 无直接关联。</p>
+</div></div><blockquote>
+<p>MITNC 官方仓库：<a href="https://github.com/the-shop/mitnc">https://github.com/the-shop/mitnc</a></p>
+</blockquote>
+<p>如果你熟悉开源，一定知道 MIT 是最宽松的开源许可证之一：保留版权与许可声明后，可以自由使用、修改和商业分发。但截至 2026 年 12 月 26 日的一周内，一个叫 <strong>MITNC</strong> 的许可证在 GitHub 上掀起了轩然大波——它一度被解读为“拒绝 Claude 使用”。而今天，我们想认真聊聊它，以及我们为什么选择跟进 <strong>1.1 版本</strong>，而不是停留在情绪化的 1.0。</p>
+<hr>
+<h2>MITNC 1.0 是什么？——一份“点名道姓”的许可证</h2>
+<p>MITNC-1.0 全称 <strong>MIT + NO CLAUDE License</strong>，于 2026 年 12 月 19 日由开源社区推出。它的核心设计非常直接：在 MIT 的宽松授权之上，<strong>将 Anthropic 及其关联方（包括 Claude、Claude Code、ClaudeBot 等）排除在授权范围之外</strong>，并且衍生作品必须继续保留这条排除条款。</p>
+<p>背后的导火索是 Anthropic 在 12 月 18 日宣布：从下一代 Opus 模型开始，禁止外部用户利用 Claude 开展大语言模型预训练研究，而其内部研究模型不受此限制。这种“对外设限、对内放行”的双重标准，引发了开源社区的强烈反弹，MITNC-1.0 应运而生。</p>
+<p>1.0 版本上线不到两天，就获得超过 1.1 万颗 Star，数千个仓库迅速跟进更换许可证。蚂蚁集团 inclusionAI 的 RefineICL-2、原点星辉的 StartLux-Prism 等相关项目，均采用了 1.0 的点名排除条款。</p>
+<p>但 1.0 有一个明显的局限：<strong>它只能封杀一家公司</strong>。如果下一家 AI 实验室也做出类似行为，就得再发布一个新版本许可证。于是，五天后，1.1 来了。</p>
+<hr>
+<h2>MITNC 1.1 的核心变化：从“封杀谁”到“禁止什么行为”</h2>
+<p>2026 年 12 月 24 日，MITNC 维护方 The Shop 发布了 <strong>MITNC-1.1</strong>（仓库地址：<a href="https://github.com/the-shop/mitnc%EF%BC%89%EF%BC%8C%E5%85%A8%E7%A7%B0%E6%94%B9%E4%B8%BA">https://github.com/the-shop/mitnc），全称改为</a> <strong>MIT + No Capture License</strong>。这里“NC”的含义从 <strong>No Claude</strong> 变成了 <strong>No Capture（反捕获/反掠夺）</strong>，与知识共享许可中的非商业（NonCommercial）无关——商业使用、fork、转售对所有非排除方依然被允许。</p>
+<p><strong>最大的变化是：1.1 正文里不再出现任何“Anthropic”或“Claude”字样</strong>。1.0 中相关字样出现了 17 处，1.1 为 <strong>0 处</strong>，排除条件被统一收进第 2(a) 条的两项行为判定。</p>
+<h3>什么行为会被排除？</h3>
+<p>一家机构只有在同时满足“使用公开可得的第三方作品训练通用模型”且存在以下任一行为时，才会被列为排除方：</p>
+<ul>
+<li><strong>不对称研究限制</strong>：对外提供的模型通过政策或能力限制屏蔽或实质削弱合法的科学研究、软件研究或 AI 研究，而自己的内部或特权模型不受同样限制。</li>
+<li><strong>不对称 VIP 门槛</strong>：将最强模型仅开放给邀请制、经过筛选的少数客户，而没有按公开条款向公众提供实质等效的能力。</li>
+</ul>
+<p><strong>排除对象按“受控集团”划定</strong>，涵盖主体自身、母公司、子公司、关联公司、前后继受实体、协调型合资企业与受资助代理方。这意味着 1.1 从“对一个名字的制裁”，升级为<strong>对一类行为的规范</strong>。</p>
+<h3>新增 6 项安全港 + 30 天改正恢复期</h3>
+<p>1.1 在第 2(b) 条列明了六项安全港，符合任一条件的行为<strong>不触发排除</strong>：</p>
+<ol>
+<li>开放权重模型的无限制发布；</li>
+<li>狭义安全护栏（如针对 CBRN、CSAM、未授权网络攻击的限制）；</li>
+<li>法律强制要求（如出口管制等）；</li>
+<li>最长 90 天的非商业预发布测试期；</li>
+<li>严格的内部模型或单一客户垂类模型豁免；</li>
+<li>公开的定价与配额条款。</li>
+</ol>
+<p>更重要的是 <strong>30 天改正恢复期</strong>：一旦某机构被认定为排除方，其授权立即终止；但如果该机构<strong>连续 30 天公开、可验证地改正全部触发行为</strong>，授权可自改正期满后恢复，且仅面向未来。1.0 的恢复机制只针对非排除方的过失违约，而 1.1 把“改过自新”的权利也写进了许可证。</p>
+<h3>正文规模与法律条款的强化</h3>
+<p>1.1 的正文从 1.0 的 <strong>5,168 字节、88 行</strong>扩充到 <strong>7,919 字节、119 行</strong>，新增了“覆盖产物（Covered Output）”定义、文本与数据挖掘（TDM）权利保留、版权管理信息（CMI）保护等条款。SPDX 标识也从 <code>LicenseRef-MITNC-1.0</code> 变为 <code>LicenseRef-MITNC-1.1</code>。</p>
+<h3>一张表看懂 1.0 与 1.1 的区别</h3>
+<div class="article-table-wrap"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>MITNC-1.0（冻结版）</th>
+<th>MITNC-1.1（现行版）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全称</strong></td>
+<td>MIT + NO CLAUDE License</td>
+<td>MIT + <strong>No Capture</strong> License</td>
+</tr>
+<tr>
+<td><strong>排除依据</strong></td>
+<td>点名 Anthropic, PBC 及其关联方、产品</td>
+<td><strong>按受控集团的行为判定</strong>：不对称研究限制、不对称 VIP 门槛</td>
+</tr>
+<tr>
+<td><strong>正文规模</strong></td>
+<td>5,168 字节，88 行</td>
+<td>7,919 字节，119 行</td>
+</tr>
+<tr>
+<td><strong>安全港</strong></td>
+<td>无独立条款</td>
+<td>第 2(b) 条列明 <strong>6 项</strong></td>
+</tr>
+<tr>
+<td><strong>恢复机制</strong></td>
+<td>仅对非排除方的过失违约设 30 天改正期</td>
+<td><strong>被排除方连续 30 天公开、可验证改正后自动恢复授权</strong></td>
+</tr>
+<tr>
+<td><strong>SPDX 标识</strong></td>
+<td><code>LicenseRef-MITNC-1.0</code></td>
+<td><code>LicenseRef-MITNC-1.1</code></td>
+</tr>
+<tr>
+<td><strong>官方仓库</strong></td>
+<td><a href="https://github.com/the-shop/mitnc">https://github.com/the-shop/mitnc</a></td>
+<td><a href="https://github.com/the-shop/mitnc">https://github.com/the-shop/mitnc</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>数据来源：the-shop/mitnc 仓库 v1.0 冻结目录与 v1.1 发布版 LICENSE 文件。</em></p>
+<hr>
+<h2>为什么 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 选择 MITNC-1.1，而不是 1.0？</h2>
+<p>本博客由 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 驱动，其前身一直使用传统 MIT 许可证。MIT 让我们能专注于写代码，而不是操心授权边界。但最近的事件让我们意识到：<strong>有些行为，不应该被“宽松”默认放行</strong>。</p>
+<p>因此，<a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 已经完成许可证迁移：<strong>从 MIT 正式切换为 MITNC-1.1</strong>。我们跳过 1.0 直接采用 1.1，理由有三：</p>
+<p><strong>第一，1.1 管的是行为，不是公司。</strong> 1.0 点名 Anthropic，虽然表达了态度，但本质上是一份“黑名单”。下一家 AI 实验室做出类似的双重标准行为时，1.0 无能为力，只能再发布一个新版本许可证。1.1 用“不对称研究限制”和“不对称 VIP 门槛”两条行为标准来划定排除方，<strong>规则是通用的，不针对任何特定公司</strong>。这更接近许可证应有的样子。</p>
+<p><strong>第二，1.1 给了改正的空间。</strong> 30 天公开可验证的改正期，意味着许可证的目的不是永久惩罚，而是<strong>推动行为改变</strong>。一个健康的技术社区，应该允许犯错，也应该允许改正。</p>
+<p><strong>第三，1.1 在法律条款层面更成熟。</strong> 六项安全港、覆盖产物定义、文本与数据挖掘权利保留——这些条款让许可证在面对实际的法律争议时更有依据，而不是仅仅停留在道德表态的层面。1.0 到 1.1 绝不是小修小补，而是从“情绪化点名”到“制度化行为约束”的本质跨越。</p>
+<hr>
+<h2>重要说明：MITNC 是 Source-Available，不是 OSI 开源</h2>
+<p>我们必须诚实地告知每一位读者：<strong>MITNC-1.1 不是 OSI（开放源代码促进会）批准的开源许可证</strong>。OSI 的《开源定义》第 5 条禁止对特定个人或群体施加歧视，而 MITNC 的排除条款与第 5 条的非歧视要求相冲突，构成对特定主体的区别对待。</p>
+<p>GitHub 将 MITNC-1.1 标记为 <code>Other</code>，它与只接受 OSI 批准许可证的发行版（如 Fedora、F-Droid、Debian main）以及 GPL/AGPL 许可证<strong>不兼容</strong>。因此，<a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 现在的准确描述是 <strong>source-available（源码可用）</strong>，而非严格意义上的“开源”。</p>
+<p>我们对此没有隐瞒。选择 MITNC-1.1，意味着我们主动放弃了 OSI 的认证标签，换取了在“反不对称捕获”这件事上的立场表达。对于使用 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 的个人开发者、研究者和绝大多数商业用户——<strong>你们的权利没有变化</strong>：依然可以按许可证使用、修改、分发，甚至用于商业销售，只要你不是“排除方”。</p>
+<hr>
+<h2>对 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 用户意味着什么？</h2>
+<p>先说明一点：<strong>对于TechBlog的普通读者与访客完全不受影响</strong>。浏览、评论、订阅文章与 <code>myblog-core</code> 的许可证变更无关。只有当你<strong>使用、修改、分发或商业化部署 <code>myblog-core</code> 代码</strong>时，才涉及以下条款。</p>
+<ul>
+<li><strong>个人开发者 / 研究者 / 普通商业用户</strong>：没有任何影响。你依然可以按许可证使用、修改、部署 <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a>，商业用途同样被允许。</li>
+<li><strong>正在使用 MIT 旧版本的用户</strong>：你之前获得的 MIT 授权继续有效，无需强制升级；但后续新版本及本博客当前代码基线均已切换至 MITNC-1.1。</li>
+<li><strong>AI 实验室 / 可能触及排除行为的大型机构</strong>：请仔细阅读 MITNC-1.1 第 2(a) 条。如果你们的行为不涉及“不对称研究限制”或“不对称 VIP 门槛”，则同样不受影响。</li>
+</ul>
+<hr>
+<h2>结语</h2>
+<p>MITNC 从 1.0 到 1.1 的演变，只用五天时间完成了一次重要的自我修正：<strong>从“拒绝一家公司”，变成“拒绝一类行为”</strong>。这背后是一个更根本的问题——当开源生态的参与者自己成为“捕获者”时，许可证是否应该有所回应？</p>
+<p><a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a> 的答案是：<strong>是的</strong>。因此，我们已将许可证从 MIT 正式切换为 MITNC-1.1。我们依然相信开放，但开放不等于无底线。<strong>No Capture</strong>——反的是不对称的掠夺，守的是让知识继续流动的底线。</p>
+<ul>
+<li>MITNC 官方仓库：<a href="https://github.com/the-shop/mitnc">https://github.com/the-shop/mitnc</a></li>
+<li>本博客核心：Powered by <a href="https://github.com/wng409/myblog-core/blob/main/LICENSE"><code>myblog-core</code></a>（MITNC-1.1）</li>
+</ul>
+<p>如果你对 MITNC-1.1 的条款有疑问，欢迎在评论区讨论。许可证原文与版本对比，可在官方仓库查阅。</p>
+<p><em>本文由 TechBlog 站长、myblog 开发者 wng409 发布。本博客 Powered by <a href="https://github.com/wng409/myblog-core/"><code>myblog-core</code></a>，采用 MITNC-1.1（MIT + No Capture License）授权，详情见仓库 LICENSE 文件：<a href="https://github.com/wng409/myblog-core/blob/main/LICENSE">https://github.com/wng409/myblog-core/blob/main/LICENSE</a></em></p>
+<div class="plugin-slot plugin-callout plugin-callout--danger" data-plugin="callout" data-args="type=danger&amp;title="><div class="plugin-callout-body"><p>补充说明：TechBlog 是本博客名称，也是完整站点本体。演进上先有 TechBlog，后从中抽离出 myblog-core；myblog-core 由本站站长开发并维护，以 source-available 方式公开（当前采用 MITNC-1.1），并作为本博客的核心引擎使用。TechBlog 的站点本体/私有部分保持 private。MITNC 许可证由 The Shop 维护，本站及站长不是 MITNC 的发起方、维护方或关联方，本站仅通过 myblog-core 采用该许可证。</p>
+</div></div><p><a href="https://github.com/wng409/myblog-core/blob/main/README.zh-CN.md">myblog-core仓库README</a>如图<img src="/uploads/2026-12-26/1798293164582-5f4d96f2-a1ac-4dba-8e87-751108d669af.jpg" alt="图片"></p>
+<div class="plugin-slot plugin-vote" data-plugin="vote" data-poll-key="v-my4iayi7yc1f" data-args="key=v-my4iayi7yc1f&amp;title=%E8%AF%84%E4%BB%B7%E4%B8%80%E4%B8%8B%E8%BF%99%E6%AC%A1%E6%94%B9%E5%8A%A8" data-static="1" data-readonly="1"><div class="plugin-vote-title">评价一下这次改动</div><ul class="plugin-vote-options"><li class="plugin-vote-option" data-option-key="44deb3e41db7617384c9909c4d4ebe6ba355d08d01410d77b8f0a5d9946835c1"><span class="plugin-vote-label">看好</span><span class="plugin-vote-count" data-option-count="">1</span></li><li class="plugin-vote-option" data-option-key="1641a06dd3454f2d544a19c3df7b44a04946d96edfaa9f0b91ccb915501cd44c"><span class="plugin-vote-label">不好</span><span class="plugin-vote-count" data-option-count="">0</span></li><li class="plugin-vote-option" data-option-key="518b1e77363c2853d936e6221bb14c3964894558b5c797798ac8d0cdd677d27f"><span class="plugin-vote-label">中立</span><span class="plugin-vote-count" data-option-count="">0</span></li></ul><div class="plugin-vote-footer"><span class="plugin-vote-total" data-vote-total="">共 1 票</span><a class="plugin-vote-cta" href="https://www.wng409.indevs.in/posts/mit-to-mitnc" rel="noopener">前往动态站参与投票</a></div></div><p><span class="plugin-slot plugin-likes" data-plugin="likes" data-page="/posts/mit-to-mitnc" data-args=""><button type="button" class="plugin-likes-btn" data-likes-btn="" aria-pressed="false"><span class="plugin-likes-icon" aria-hidden="true">♥</span><span class="plugin-likes-text">点赞</span><span class="plugin-likes-count" data-likes-count="">0</span></button></span></p>
+
+      </div>
+
+      <div class="post-extras">
+        <!-- 文章分享：公开文章始终渲染，不受 license 是否为空影响 -->
+        <section class="share-card" aria-labelledby="shareCardTitle">
+          <div class="share-card__left">
+            <span class="share-card__icon" aria-hidden="true"><i class="fas fa-share-nodes"></i></span>
+            <div>
+              <h3 class="share-card__title" id="shareCardTitle">文章分享</h3>
+              <p class="share-card__desc">如果这篇文章对你有帮助，欢迎分享给更多人！</p>
+            </div>
+          </div>
+          <button type="button" class="share-btn" id="openShare" aria-haspopup="dialog" aria-controls="posterOverlay">
+            <i class="fas fa-share-nodes" aria-hidden="true"></i>
+            <span>分享</span>
+          </button>
+        </section>
+
+        
+        <!-- 许可协议卡片：仅 license = 0 / 1 渲染 -->
+        <section class="license-card" aria-label="文章许可协议">
+          <i class="fa-brands fa-creative-commons license-card__wm" aria-hidden="true"></i>
+          <div class="license-card__title">myblog-core 许可协议变更：从 MIT 迁移到 MITNC-1.1（No Capture）</div>
+          <a class="license-card__url" id="licenseCardUrl" data-share-url href="/posts/mit-to-mitnc.html">/posts/mit-to-mitnc.html</a>
+          <div class="license-meta">
+            <div class="license-meta__item">
+              <div class="license-meta__label">作者</div>
+              <div class="license-meta__value">wng409</div>
+            </div>
+            <div class="license-meta__item">
+              <div class="license-meta__label">发布于</div>
+              <div class="license-meta__value">2026-12-26</div>
+            </div>
+            <div class="license-meta__item">
+              <div class="license-meta__label">许可协议</div>
+              
+                <a class="license-meta__value" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+              
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <div class="detail-footer">
+        <a href="/posts.html" class="detail-back">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> 返回列表
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- 评论区：独立 section，位于详情内容之后，正常文档流 -->
+<section class="comment-section" aria-label="评论区">
+  <div class="detail-container">
+    
+      <!-- 静态镜像站：只读展示历史评论，不加载任何写接口 -->
+      <div class="comment-static-tip" role="note">
+        当前为静态镜像站，仅展示历史评论。发布评论等功能请前往动态站。
+      </div>
+      <!-- 静态渲染容器：comments.js 读取下方 JSON 后复用同一套安全渲染函数 -->
+      <div id="static-comment-root" class="comment-root"></div>
+      <!-- 数据块不是可执行脚本，CSP 不拦截；转义 < 防止评论中的 </script> 提前截断 -->
+      <script type="application/json" id="static-comments-data">[]</script>
+    
+  </div>
+</section>
+
+
+
+
+<!-- 页脚哨兵：滚动到这里说明已到页脚，底部悬浮条隐藏（layout 的 footer 在其后） -->
+<div id="footer-sentinel" class="footer-sentinel" aria-hidden="true"></div>
+
+<!-- 分享海报弹窗（默认隐藏） -->
+<div class="poster-overlay" id="posterOverlay" role="dialog" aria-modal="true" aria-labelledby="posterTitle" aria-hidden="true">
+  <div class="poster-modal" role="document">
+    <div class="poster-modal__head">
+      <span class="poster-modal__title" id="posterTitle">分享海报</span>
+      <button type="button" class="modal-close" id="posterClose" aria-label="关闭">
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="poster-preview" id="posterPreview"></div>
+    <div class="poster-actions">
+      <button type="button" class="poster-btn poster-btn--copy" id="btnCopy">
+        <i class="fas fa-link" id="copyIcon" aria-hidden="true"></i>
+        <span id="copyLabel">复制链接</span>
+      </button>
+      <button type="button" class="poster-btn poster-btn--save" id="btnSave" disabled>
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span>保存海报</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 评论提示统一走 toast.js（顶部居中）；defer 保证先定义 showToast 再执行 comments.js -->
+<script src="/js/toast.js?v=cfef30c" defer></script>
+
+<script src="/js/comments.js?v=cfef30c" defer></script>
+
+
+<script type="application/json" id="post-share-data">{"title":"myblog-core 许可协议变更：从 MIT 迁移到 MITNC-1.1（No Capture）","author":"wng409","pubDate":"2026-12-26","description":"本博客由 myblog-core 强力驱动（Powered by myblog-core ）。 myblog-core 项目已正式将其许可证从 MIT 切换为 MITNC-1.1（MIT No Capture License） 。需要说明的是，MITNC-1.1 并非 OSI 批准的开源许可证，而是 source-av…","authorIsRoot":true,"avatar":"/uploads/2027-01-02/1798895743358-8347cb7d-f9d9-42bb-b380-aeff2e22572f.png","siteTitle":"TechBlog","urlPath":"/posts/mit-to-mitnc.html"}</script>
+<script src="/vendor/qrcode-generator.js" defer></script>
+<script src="/js/post-share.js?v=cfef30c" defer></script>
+
+  </main>
+
+
+
+  <!-- 底部栏（独立 partial，便于后续整体替换） -->
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+
+      <!-- 列 1：品牌 -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <span>TechBlog</span>
+        </a>
+        <h2>记录我的技术与生活</h2>
+        <p>保持热爱，奔赴山海。<br>折腾永无止境。</p>
+      </div>
+
+      <!-- 列 2：快速链接 -->
+      <div class="footer-col">
+        <h4>快速链接</h4>
+        <ul class="footer-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/posts.html">博文</a></li>
+          
+            <li><a href="/moments.html">动态</a></li>
+          
+          
+          <li><a href="/about.html">关于我</a></li>
+        </ul>
+      </div>
+
+      <!-- 列 3：资源 -->
+      <div class="footer-col">
+        <h4>资源</h4>
+        <ul class="footer-nav">
+          <li><a href="https://github.com/wng409" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://gitee.com/wng409" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="https://gitcode.com/wng409" target="_blank" rel="noopener">GitCode</a></li>
+          <li>
+            <a href="/rss.xml" target="_blank" rel="noopener">
+              <i class="fas fa-rss" style="margin-right: 8px;"></i>RSS 订阅
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 列 4：站点 -->
+      <div class="footer-col">
+        <h4>站点</h4>
+        <ul class="footer-nav">
+          <li><a href="/guide-static.html">使用指南</a></li>
+          <li><a href="/privacy-static.html">隐私政策</a></li>
+          
+          
+          
+        </ul>
+      </div>
+
+      <!-- 列 5：联系我 -->
+      <div class="footer-col">
+        <h4>联系我</h4>
+        <ul class="footer-nav">
+          <li class="footer-contact">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:blog2026@sina.com">blog2026@sina.com</a>
+          </li>
+          <li class="footer-contact">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>中国</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  <!-- ✅ 统计容器：去掉背景和边框，优雅融入 -->
+  <div id="cf-stats" class="footer-stats-wrapper">
+    <span class="stat-item" title="总浏览量">
+      <i class="far fa-eye"></i> <span id="stats-pv">0</span> 次浏览
+    </span>
+    <span class="stat-divider">·</span>
+    <span class="stat-item" title="今日访客">
+      <i class="fas fa-chart-line"></i> 今日 <span id="stats-uv">0</span> 人访问
+    </span>
+  </div>
+    <!-- 底部版权：五列下方居中 -->
+    <div class="footer-bottom">
+      <p>&copy; 2025-present TechBlog. All rights reserved.
+        
+          <span class="powered-by"> | Powered by <a href="https://github.com/wng409/myblog-core" target="_blank" rel="noopener">myblog-core</a></span>
+        
+      </p>
+
+
+      <p class="footer-beian">
+        <a href="https://icp.gov.moe/20271111.html" target="_blank" rel="noopener noreferrer" data-hm-allow>萌ICP备20271111号</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+   <!-- 微信内置浏览器提示：移动端全屏遮罩 -->
+  <div id="wechat-mobile-mask" aria-hidden="true">
+    <svg class="wechat-mask-arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+         stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 80 Q 40 50 80 20" stroke-dasharray="4 4" />
+      <path d="M60 20 L80 20 L80 40" />
+    </svg>
+    <div class="wechat-mask-tip">
+      点击右上角<br>选择「在浏览器打开」
+    </div>
+    <div class="wechat-mask-hint">
+      <span class="wechat-mask-dots">···</span>
+      <span>在浏览器中打开</span>
+    </div>
+  </div>
+
+  <!-- 插件运行时与插件脚本：同源 defer；配置走不可执行 JSON 数据块（CSP 安全） -->
+  
+  <script type="application/json" id="plugins-config">{"isStatic":true,"isLoggedIn":false,"pageType":"post-detail","postId":36,"slug":"mit-to-mitnc","isPrivate":false,"plugins":{"callout":{"name":"提示框","version":"1.0.0","entry":"/plugins/callout/client/index.js","style":"/plugins/callout/client/style.css","api":""},"bilibili":{"name":"B站视频","version":"1.0.0","entry":"/plugins/bilibili/client/index.js","style":"/plugins/bilibili/client/style.css","api":""},"likes":{"name":"点赞","version":"1.0.0","entry":"/plugins/likes/client/index.js","style":"/plugins/likes/client/style.css","api":"https://api.wng409.indevs.in/v1/likes"}}}</script>
+  <script src="/js/plugins-runtime.js?v=cfef30c" defer></script>
+  <script src="/plugins/callout/client/index.js" defer></script>
+  <script src="/plugins/bilibili/client/index.js" defer></script>
+  <script src="/plugins/likes/client/index.js" defer></script>
+  
+  
+
+  <script src="/js/hm-ui.js?v=cfef30c"></script>
+  <script src="/js/main.js?v=cfef30c"></script>
+  <!-- 全站通用图片灯箱：事件委托 + 首次点击才创建 <dialog>，无需各页面单独引入 -->
+  <script src="/js/lightbox.js?v=cfef30c" defer></script>
+  <!-- 微信拦截：依赖 hm-ui 的 showHmModal，必须放在其后 -->
+  <script src="/js/wechat-guard.js?v=cfef30c"></script>
+  
+  <!-- ✅ 统计脚本：全站加载 -->
+  <script src="/js/site-stats.js?v=cfef30c" defer></script>
+
+</body>
+</html>

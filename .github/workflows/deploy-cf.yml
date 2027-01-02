@@ -1,0 +1,81 @@
+name: Deploy to Cloudflare Worker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: cf-deploy
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare output
+        env:
+          SITE_URL_FROM: https://wng409.github.io
+          SITE_URL_TO: https://blog.wng409.indevs.in
+          TARGET_DIR: out
+        run: |
+          set -e
+          rm -rf out
+          mkdir -p out
+          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts' ./ out/
+          test -f out/index.html
+          node scripts/rewrite-site-url.js
+          cat > out/worker.js <<'EOF'
+          const SECURITY_HEADERS = {
+            'Content-Security-Policy': "default-src 'self'; script-src 'self' 'sha256-DWaw7tgyUAEY7i04xnzMvS34dxle5TZNqw5YFoLxMJY=' 'sha256-I14NBvpM7ZIXztEoT2/hJ4nVK40zHxVCZ9Yr4TGUcWk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https: data:; connect-src 'self' https://db.wng409.indevs.in https://api.wng409.indevs.in; object-src 'none'; frame-src 'self' https://player.bilibili.com https://www.bilibili.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'strict-origin-when-cross-origin',
+            'X-Frame-Options': 'SAMEORIGIN',
+            'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+          };
+          export default {
+            async fetch(request, env) {
+              const response = await env.ASSETS.fetch(request);
+              const headers = new Headers(response.headers);
+              for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+              return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+            }
+          };
+          EOF
+          cat > out/wrangler.jsonc <<'EOF'
+          {
+            "name": "wng409-blog",
+            "compatibility_date": "2026-12-15",
+            "main": "worker.js",
+            "assets": {
+              "directory": ".",
+              "binding": "ASSETS"
+            }
+          }
+          EOF
+          cat > out/.assetsignore <<'EOF'
+          .github
+          .git
+          .gitignore
+          .assetsignore
+          scripts
+          wrangler.jsonc
+          worker.js
+          README.md
+          node_modules
+          EOF
+
+      - name: Deploy to Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          workingDirectory: out
+          command: deploy

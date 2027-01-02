@@ -1,0 +1,71 @@
+/* 点赞插件：按钮形制对齐「文章分享」按钮（40px / 2px 描边 / 20px 圆角 / 14px 700），
+   颜色固定为红色（--danger），不跟随站点主题色。 */
+.plugin-likes {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+.plugin-likes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 18px;
+  border: 2px solid var(--danger);
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .12s ease;
+}
+.plugin-likes-btn:hover { background: var(--danger-soft); }
+.plugin-likes-btn:active {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  transform: scale(.97);
+}
+.plugin-likes-btn:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+.dark .plugin-likes-btn:hover { background: color-mix(in srgb, var(--danger) 18%, transparent); }
+.dark .plugin-likes-btn:active { background: color-mix(in srgb, var(--danger) 24%, transparent); }
+.plugin-likes-icon {
+  font-size: 13px;
+  line-height: 1;
+  color: inherit;
+}
+.plugin-likes-btn.is-liked {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.plugin-likes-btn.is-liked:hover,
+.plugin-likes-btn.is-liked:active {
+  background: color-mix(in srgb, var(--danger) 86%, #000);
+  border-color: color-mix(in srgb, var(--danger) 86%, #000);
+  color: #fff;
+}
+.plugin-likes-count {
+  font-variant-numeric: tabular-nums;
+  min-width: 1em;
+  text-align: center;
+}
+.plugin-likes.is-error .plugin-likes-count { opacity: .5; }
+
+@media (max-width: 380px) {
+  .plugin-likes-btn { padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plugin-likes-btn { transition: none; }
+  .plugin-likes-btn:active { transform: none; }
+}

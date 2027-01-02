@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TechBlog</title>
+    <link>https://wng409.github.io/</link>
+    <description>记录我的技术与生活：技术笔记、折腾记录与日常。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 02 Jan 2027 13:16:07 GMT</lastBuildDate>
+    <atom:link href="https://wng409.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2027新年贺词--BYputaojun</title>
+      <link>https://wng409.github.io/posts/hi2027-putaojun.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/hi2027-putaojun.html</guid>
+      <pubDate>Thu, 31 Dec 2026 11:56:35 GMT</pubDate>
+      <description>人的一年就像儿时的童话，梦幻的开头，曲折的过程，愉悦的结尾。 人生的游戏已通过初期，接下来的旅途充满坎坷，无论怎样，新的一年，新的篇章，一定要留下闪烁的足迹 2027 I AM COMING!!!</description>
+    </item>
+    <item>
+      <title>2027新年贺词</title>
+      <link>https://wng409.github.io/posts/hi2027.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/hi2027.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:40:15 GMT</pubDate>
+      <description>在滴答滴答的时钟声里，2026已经进入最后5小时。回望过去的一年，总结一下就是—— 瞎鸡拔芒。 过去一年，明显不太对位：每天忙忙碌碌，感觉自己是个大忙人，但回头一看，又实在没什么作为。时间被切得很碎，事情做得很满，心却常常悬着，像一直在赶路，却没看清方向。 但2026也不是白过。这一年，我实现了爱你老己，把日子过得踏实不烧心；靠手搓搓出了这个博客，结果直接夯爆了，也终于相信中国人能飞——这一年，稳…</description>
+    </item>
+    <item>
+      <title>myblog-core 许可协议变更：从 MIT 迁移到 MITNC-1.1（No Capture）</title>
+      <link>https://wng409.github.io/posts/mit-to-mitnc.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/mit-to-mitnc.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:58:42 GMT</pubDate>
+      <description>本博客由 myblog-core 强力驱动（Powered by myblog-core ）。 myblog-core 项目已正式将其许可证从 MIT 切换为 MITNC-1.1（MIT No Capture License） 。需要说明的是，MITNC-1.1 并非 OSI 批准的开源许可证，而是 source-available 许可证；本文在后文中统一称其为“许可证”，以免与严格意义上的“开…</description>
+    </item>
+    <item>
+      <title>插件使用指南：让文章会&quot;说话&quot;的 5 个小工具</title>
+      <link>https://wng409.github.io/posts/plugin-guide.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/plugin-guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 05:15:43 GMT</pubDate>
+      <description>本文面向想给文章加点料的普通作者。 不需要懂代码，照着做就行。 全站目前提供 5 个插件：提示框、B 站视频、投票、评分、点赞。 写在前面：怎么把插件放进文章里 所有插件都从 同一个入口 进入，一分钟学会： 1. 打开「写文章」或「编辑文章」页面； 2. 在编辑框上方的工具栏里，找到 「插入插件」 下拉按钮； 3. 点开它，从列表里挑一个你想要的插件（提示框 / B站视频 / 投票 / 评分 / …</description>
+    </item>
+    <item>
+      <title>儒道合一 灵魂自盈</title>
+      <link>https://wng409.github.io/posts/ru-dao.html</link>
+      <guid isPermaLink="true">https://wng409.github.io/posts/ru-dao.html</guid>
+      <pubDate>Sat, 05 Dec 2026 04:46:08 GMT</pubDate>
+      <description>☯儒道合一，灵魂自盈 林语堂说：“道家及儒家是中国人灵魂的两面，中国的文人很幸福，往往得意的时候是儒家，失意的时候是道家。” 这阐述了中国人的精神境界是儒道两者辩证统一的，而不是单一色调的。 儒家提供的是入世的担当与道德勇气，道家提供的则是出世的超脱与精神自由 。两者合一，不是合二为一，而是如天地阴阳，对立统一，相反相成。 儒家：入世的担当与热忱 正如《论语十二章》中对君子的完整逻辑链。成为君子，…</description>
+    </item>
+  </channel>
+</rss>

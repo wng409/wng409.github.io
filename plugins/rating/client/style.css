@@ -1,0 +1,74 @@
+/* 评分插件：卡片沿用「文章分享」控件形制（半透明卡片 / 28px 圆角 / 40px 内边距），
+   星标保持金色（--rating-star），链接使用站点主题色（--primary）。 */
+.plugin-rating {
+  --rating-star: #f5a623;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  margin: var(--space-24) 0;
+  padding: 40px;
+  border-radius: var(--r-card);
+  background: var(--share-card-fill);
+  transition: background-color .3s var(--ease);
+}
+.plugin-rating:hover { background: var(--share-card-fill-hover); }
+.plugin-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink-30);
+}
+.plugin-rating-star {
+  padding: 0 2px;
+  border: 0;
+  border-radius: var(--r-card-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: default;
+  transition: color .2s var(--ease), transform .2s var(--ease);
+}
+.plugin-rating-stars.is-interactive .plugin-rating-star { cursor: pointer; }
+.plugin-rating-stars.is-interactive .plugin-rating-star:hover {
+  color: var(--rating-star);
+  transform: scale(1.08);
+}
+.plugin-rating-stars.is-interactive .plugin-rating-star:active { transform: scale(.94); }
+.plugin-rating-star:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.plugin-rating-star.is-on { color: var(--rating-star); }
+.plugin-rating-meta {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--ink-60);
+}
+.plugin-rating .plugin-rating-meta a {
+  margin-left: 4px;
+  color: var(--primary);
+  font-weight: 400;
+  text-decoration: none;
+}
+.plugin-rating .plugin-rating-meta a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .plugin-rating {
+    gap: var(--space-8) var(--space-12);
+    margin: var(--space-20) 0;
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .plugin-rating-stars { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plugin-rating,
+  .plugin-rating-star { transition: none; }
+  .plugin-rating-stars.is-interactive .plugin-rating-star:hover,
+  .plugin-rating-stars.is-interactive .plugin-rating-star:active { transform: none; }
+}
